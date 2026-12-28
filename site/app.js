@@ -1,4 +1,4 @@
-// Sorocaba Moto Peças v5 · 2026-12-28
+// Sorocaba Moto Peças v6 · 2026-12-28
 {
 // Dados da loja: número do WhatsApp (55 + DDD) e horário de cada dia (1 = segunda, 6 = sábado; 7.5 = 7h30).
 // O endereço e os horários escritos na página ficam em index.html.
@@ -18,7 +18,7 @@ const mensagem=()=>{
 const icone='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.500 19z"/></svg>';
 document.querySelectorAll('a.b[data-zap],#enviar').forEach(a=>a.insertAdjacentHTML('afterbegin',icone));
 const draw=()=>{
-  document.querySelectorAll('[data-zap]').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=link('Olá! Vim pelo site e quero falar com a loja.')});
+  document.querySelectorAll('[data-zap]').forEach(a=>{a.target='_blank';a.rel='noopener';a.href=link(a.dataset.zap==='corporativo'?'Olá! Vim pelo site e quero falar sobre atendimento corporativo.':'Olá! Vim pelo site e quero falar com a loja.')});
   $('enviar').href=link(mensagem());
 };
 $('f').addEventListener('input',draw);
