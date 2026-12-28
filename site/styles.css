@@ -10,8 +10,8 @@
 --apoio-escuro:#c6c6cb;--apoio-claro:#4a4a50;--linha:#3b3b40;--campo:#74747c;
 --t1:clamp(56px,3rem + 3.6vw,120px);--t2:clamp(40px,2rem + 2vw,68px);--t3:clamp(26px,1.5rem + .4vw,32px);
 --texto:clamp(16px,.95rem + .2vw,19px);--apoio:16px;
---e1:8px;--e2:16px;--e3:24px;--e4:32px;--e5:40px;--secao:clamp(48px,2rem + 3.4vw,96px);
---vao:clamp(16px,2.4vw,40px);--margem:clamp(16px,4vw,48px);--topo:72px;
+--e1:8px;--e2:16px;--e3:24px;--e4:32px;--e5:40px;--secao:clamp(72px,3rem + 6vw,136px);
+--vao:clamp(16px,2.4vw,40px);--margem:clamp(28px,5vw,72px);--t0:clamp(60px,10.4vw,168px);--topo:72px;
 --raio:8px;--titulo:"Bebas Neue",Impact,sans-serif;--curva:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--topo);-webkit-text-size-adjust:100%}
@@ -20,7 +20,7 @@ body{margin:0;background:var(--preto);color:var(--branco);font:400 var(--texto)/
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e4) var(--vao)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) var(--vao);align-items:start}
 h1,h2,h3,.logo,dt,.fx li{font:400 var(--t3)/1 var(--titulo);margin:0;text-wrap:balance}
-h1{font-size:var(--t1);line-height:.9}
+h1{font-size:var(--t0);line-height:.86}h1 span{display:block}
 h2{font-size:var(--t2)}
 /* M, N, E e F têm uma folga à esquerda no desenho da letra; aqui ela sai para o título alinhar com o texto. */
 h1,#oficina h2,#empresas h2,#contato h2{margin-left:-.034em}
@@ -55,13 +55,16 @@ nav a:hover::after,nav [aria-current]::after{transform:none}
 #menu[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
 #menu[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 
-/* Abertura: a foto fica dentro da mesma margem do resto da página, dos dois lados. */
-#inicio{overflow:hidden}
-#inicio .w{align-items:stretch;padding-block:var(--e3) var(--e5)}
-#inicio .texto{display:grid;gap:var(--e3);justify-items:start;align-content:center;min-height:clamp(400px,min(38vw,100svh - 200px),570px);padding-block:var(--e4)}
-#inicio p{max-width:40ch}
-.foto{position:relative;overflow:hidden;border-radius:var(--raio)}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+
+/* A corrente: um SVG atrás do conteúdo e na frente dos fundos (desenhado em corrente.js). */
+#pagina{position:relative;overflow:clip}
+#corrente{position:absolute;z-index:1;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.w{position:relative;z-index:2}
+#inicio .w{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:var(--vao);align-items:center;min-height:clamp(560px,calc(100svh - 112px),860px);padding-block:var(--e5)}
+#inicio .texto{display:grid;gap:var(--e4);justify-items:start}
+#inicio p{max-width:44ch}
+.coroa{display:grid;place-items:center;align-self:stretch}
+.coroa img{width:min(76%,46svh);height:auto}
 
 .s{padding-block:var(--secao)}
 .s h2+p,.s h2+address{margin-top:var(--e2)}
@@ -78,28 +81,50 @@ nav a:hover::after,nav [aria-current]::after{transform:none}
 .i dt+dd{margin-top:var(--e2)}.i dd+dd{margin-top:var(--e1)}
 dl.g4{margin:0}
 
-.fx{background:var(--grafite)}
+/* Serviços: letreiro de linhas inteiras que acendem ao passar. */
+#servicos ul{margin-top:var(--e4)}
+#servicos li{font:400 clamp(38px,7.4vw,124px)/1 var(--titulo);padding:.16em 0 .1em;border-top:2px solid var(--linha);color:var(--campo);transition:color .5s,padding .35s var(--curva)}
+#servicos li:last-child{border-bottom:2px solid var(--linha)}
+#servicos li.aceso{color:var(--branco)}
 
 /* Empresas: a única seção verde e a única com título no tamanho t1, para ser o destaque da página. */
+#empresas{position:relative}
+#empresas::before{content:"";position:absolute;inset:0;background:conic-gradient(#84c636 25%,transparent 0 50%,#84c636 0 75%,transparent 0) 100% 0/96px 96px;mask-image:linear-gradient(255deg,#000,transparent 62%)}
 #empresas h2{font-size:var(--t1);line-height:.9}
+#empresas h2+.g4{margin-top:var(--e5)}
 #empresas dl{display:contents}
 #empresas .b{margin-top:var(--e3)}
 
-#oficina .duo{align-items:center}
-#oficina .b{margin-top:var(--e3)}
-.quadro{overflow:hidden;border-radius:var(--raio)}
-.quadro img{display:block;width:100%;height:auto}
+/* Oficina: a foto ocupa a tela e se abre conforme a página rola. */
+#oficina{position:relative;display:grid;align-items:end;--foto:clamp(260px,56vw,min(88svh,900px));background:var(--preto);padding-top:calc(var(--foto) - 72px)}
+.cena{position:absolute;inset:0 0 auto;height:var(--foto);overflow:hidden}
+.cena img{width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--preto),rgba(14,14,16,0) 38%)}
+#oficina .w{width:100%}
+#oficina h2{font-size:var(--t1);line-height:.9}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e2) var(--vao);max-width:1000px;margin-block:var(--e3)}
+.g2 p+p{margin:0}#oficina p{color:var(--branco)}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+.cena{animation:abre linear both;animation-timeline:view();animation-range:entry 10% cover 48%}
+.cena img{animation:afasta linear both;animation-timeline:view()}
+}}
+@keyframes abre{from{clip-path:inset(16% 14% 10% round 8px)}to{clip-path:inset(0 0 0 round 0)}}
+@keyframes afasta{from{transform:scale(1.18)}to{transform:none}}
+
 
 #contato{background:var(--grafite)}
-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,.35fr);gap:var(--e3) var(--e2);background:var(--preto);border-radius:var(--raio);padding:clamp(16px,2.4vw,32px)}
-label{display:grid;gap:var(--e1);font-size:var(--apoio);font-weight:600}
-.f{grid-column:1/-1}
-input{width:100%;min-height:52px;padding:var(--e1) var(--e2);border:1px solid var(--campo);border-radius:var(--raio);background:var(--grafite);color:var(--branco);font:400 var(--texto) Inter,sans-serif;transition:border-color .2s}
-input:hover,input:focus{border-color:var(--verde)}
-input::placeholder{color:var(--apoio-escuro);opacity:.8}
+/* Contato: o formulário é a própria frase que vai para o WhatsApp. */
+form{margin-top:var(--e4)}
+.frase{font:400 clamp(34px,5.6vw,88px)/1.32 var(--titulo)}
+.frase input{max-width:100%;padding:0;border:0;border-bottom:3px solid var(--verde);border-radius:0;background:none;color:var(--verde);font:inherit;line-height:1.05;field-sizing:content;transition:background-color .2s}
+#modelo,#peca{min-width:3em}#ano{min-width:1.3em}
+.frase input:hover,.frase input:focus{background:rgba(143,211,62,.12)}
+.frase input::placeholder{color:var(--campo);opacity:1}
+.envio{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e2) var(--e3);margin-top:var(--e5)}
 
 #loja{background:var(--branco)}
-#loja .quadro{margin-bottom:var(--e5)}
+.fotos{display:flex;gap:var(--vao);margin-block:var(--e4) var(--e5)}.fotos div{flex:2.716 1 0}.fotos div+div{flex-grow:1.56}.fotos img{display:block;width:100%;height:auto;border-radius:var(--raio)}
+#loja strong{display:block;font:400 var(--t2)/1.05 var(--titulo);margin-bottom:var(--e1)}
 #loja address{font-style:normal}
 #loja .acoes{margin-top:var(--e3)}
 table{width:100%;border-collapse:collapse}
@@ -107,7 +132,7 @@ tr{border-top:2px solid var(--preto)}
 th,td{text-align:left;padding:var(--e2) 0;font-weight:400}td{text-align:right;font-weight:600}
 #loja small{display:block;font-size:var(--apoio);color:var(--apoio-claro)}
 
-footer{padding-block:var(--secao) var(--e3);font-size:var(--apoio);color:var(--apoio-escuro)}
+footer{position:relative;padding-block:var(--secao) var(--e3);font-size:var(--apoio);color:var(--apoio-escuro)}
 footer .w>.g4>div>img{display:block;width:118px;height:96px;margin-bottom:var(--e2)}
 footer h3{color:var(--branco);margin-bottom:var(--e2)}
 footer p+p{margin-top:var(--e1)}
@@ -116,25 +141,19 @@ footer .fim{max-width:none;margin-top:var(--e5);border-top:1px solid var(--linha
 #bar{display:none}
 .nf{margin:var(--e2) 0 var(--e4)}
 
-/* Movimento "Velocidade" (escolhido pelo Marcos): tudo entra pela lateral, o botão arranca e deixa rastro.
-   A classe "anima" só existe quando o script carregou, então sem ele nada fica escondido. */
+/* Movimento: na abertura a moto está parada; a segunda linha chega junto com a corrente começando a rodar.
+   Os botões mantêm o efeito "Velocidade". */
 @media(prefers-reduced-motion:no-preference){
+h1 span,#inicio p,#inicio .acoes{animation:chega .6s .1s var(--curva) both}
+h1 span:nth-child(2){animation-delay:1s}
+#inicio p{animation-delay:1.15s}#inicio .acoes{animation-delay:1.25s}
+.coroa img{animation:surge .8s both}
 .b{transition:transform .25s var(--curva),box-shadow .25s var(--curva)}
-body::after{content:"";position:fixed;z-index:9;inset:0 -30vw;background:var(--verde);pointer-events:none;transform:translateX(130%) skewX(-14deg);animation:faixa .55s cubic-bezier(.6,0,.2,1)}
-#inicio .texto>*{animation:chega .6s .25s var(--curva) both}
-#inicio .texto>:nth-child(2){animation-delay:.33s}
-#inicio .texto>:nth-child(3){animation-delay:.41s}
-.foto img{animation:encosta .8s .2s var(--curva) both}
-.anima .s :is(h2,.i,.g4>div:not(.i),.duo>*,.quadro){transition:transform .55s var(--curva),opacity .3s}
-.anima .s:not(.visto) :is(h2,.i,.g4>div:not(.i),.duo>*,.quadro){opacity:0;transform:translateX(-70px) skewX(8deg)}
-.anima .visto :is(.i:nth-child(2),.duo>:nth-child(2)){transition-delay:.07s}
-.anima .visto .i:nth-child(3){transition-delay:.14s}
-.anima .visto .i:nth-child(4){transition-delay:.21s}
 }
-@keyframes faixa{from{transform:translateX(0) skewX(-14deg)}}
+@keyframes surge{from{opacity:0}}
 @keyframes chega{from{opacity:0;transform:translateX(-90px) skewX(10deg)}}
-@keyframes encosta{from{transform:translateX(100%)}}
 @media(hover:hover){
+#servicos li:hover{color:var(--verde);padding-left:.3em}
 .b{--rastro:143,211,62}
 .b.k{--rastro:14,14,16}
 .b.o{--rastro:150,150,150}
@@ -155,13 +174,13 @@ nav a::after{display:none}nav [aria-current],nav a:hover{color:var(--verde)}
 }
 /* Celular e tablet em pé: a foto vai para cima do texto e o WhatsApp fica fixo embaixo. */
 @media(max-width:860px){
-:root{--topo:64px}
+:root{--topo:64px;--t0:clamp(60px,17.6vw,140px)}
 header .b,#inicio .b[data-zap]{display:none}
-#inicio .w{gap:var(--e4);padding-block:var(--e2) var(--e2)}
-#inicio .texto{order:1;min-height:0;gap:var(--e2);padding-block:0 var(--e3)}
-#inicio p{max-width:46ch}
-.foto{aspect-ratio:16/10;max-height:44svh;width:100%}
-#oficina .quadro{order:-1}
+#inicio .w{grid-template-columns:minmax(0,1fr);gap:0;min-height:0;padding-block:var(--e4) var(--e3)}
+#inicio .texto{gap:var(--e3)}
+.coroa{height:min(84vw,430px)}.coroa img{width:min(52vw,270px)}
+.g2{grid-template-columns:minmax(0,1fr)}.fotos{flex-direction:column}
+#inicio .acoes{width:100%}
 .duo{grid-template-columns:minmax(0,1fr)}
 body{padding-bottom:76px}
 #bar{display:block;position:fixed;inset:auto 0 0;z-index:4;padding:12px var(--margem);background:var(--preto);border-top:1px solid var(--linha)}
@@ -173,4 +192,4 @@ body{padding-bottom:76px}
 .fx .g4{gap:var(--e2)}
 .s .acoes .b,#oficina .b,#empresas .b,#inicio .acoes .b,#inicio .acoes{width:100%}
 }
-@media(max-width:359px){.logo{font-size:23px}.logo{gap:var(--e1)}.logo img{width:49px;height:40px}:root{--t1:50px}}
+@media(max-width:359px){.logo{font-size:23px}.logo{gap:var(--e1)}.logo img{width:49px;height:40px}:root{--t1:50px;--t0:54px}}

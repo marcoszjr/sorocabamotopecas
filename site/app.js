@@ -38,12 +38,12 @@ const abrir=a=>{menu.setAttribute('aria-expanded',a);nav.classList.toggle('abert
 menu.addEventListener('click',()=>abrir(!nav.classList.contains('aberto')));
 document.addEventListener('click',e=>{if(!e.target.closest('header')||e.target.closest('nav a'))abrir(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('aberto')){abrir(false);menu.focus()}});
-// Cada seção ganha a classe "visto" quando aparece na tela, e o CSS faz a animação.
+// Os serviços acendem um a um conforme sobem na tela.
+const linhas=document.querySelectorAll('#servicos li');
 if('IntersectionObserver' in window){
-  document.documentElement.classList.add('anima');
-  const olho=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visto');olho.unobserve(x.target)}}),{rootMargin:'0px 0px -15% 0px'});
-  document.querySelectorAll('.s').forEach(x=>olho.observe(x));
-}
+  const olho=new IntersectionObserver(l=>l.forEach(x=>x.target.classList.toggle('aceso',x.isIntersecting||x.boundingClientRect.top<0)),{rootMargin:'0px 0px -28% 0px'});
+  linhas.forEach(x=>olho.observe(x));
+}else linhas.forEach(x=>x.classList.add('aceso'));
 // O menu marca a seção que está na tela.
 const itens=[...nav.querySelectorAll('a')],partes=itens.map(a=>$(a.hash.slice(1)));
 const marcar=()=>{
