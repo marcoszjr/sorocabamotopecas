@@ -1,0 +1,78 @@
+/* Sorocaba Moto Peças v4 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v4") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v4") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--v:#8fd33e;--v2:#a8e35f;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--p);color:#fff;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+h1,h2,h3,.logo{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
+h1{font-size:clamp(66px,8.4vw,124px);line-height:.86}
+h2{font-size:clamp(44px,5.4vw,72px)}
+h3{font-size:30px}
+em{font-style:normal;color:var(--v)}
+p{margin:0;max-width:60ch}a{color:inherit}
+svg{flex:none}
+:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+.claro :focus-visible,.fx :focus-visible{outline-color:var(--p)}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--v);color:var(--p);font:700 17px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--v2)}
+.b.k{background:var(--p);color:#fff}.b.k:hover{background:#333338}
+.st{background:var(--v);color:var(--p);font-size:15px;font-weight:600}
+.st .w{display:flex;justify-content:space-between;gap:4px 24px;padding-block:8px}
+.st a{text-underline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--p);border-bottom:1px solid #29292d}
+header .w{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-size:28px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo img{width:46px;height:46px}
+nav{display:flex;gap:28px}nav a{font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{color:var(--v)}
+header .b{min-height:46px;padding:10px 18px;font-size:16px}
+#inicio{position:relative;overflow:hidden}
+#inicio>img{position:absolute;inset:0 0 0 auto;width:66%;height:100%;object-fit:cover;object-position:62% 60%}
+#inicio::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0e10 34%,#0e0e10d9 44%,#0e0e1000 66%)}
+#inicio .w{position:relative;z-index:1;display:grid;gap:26px;justify-items:start;align-content:center;min-height:min(600px,calc(100svh - 190px));padding-block:56px}
+#inicio p{font-size:20px;max-width:35ch}
+.fx{background:var(--v);color:var(--p)}
+.fx{padding-block:44px}
+.fx ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:14px 28px}
+.fx li{font:400 clamp(26px,2.2vw,32px)/1 "Bebas Neue",Impact,sans-serif;border-top:4px solid var(--p);padding-top:14px}
+.s{padding-block:clamp(64px,8vw,104px)}
+.s h2+p{margin-top:14px;font-size:19px;color:var(--t)}
+#contato{background:var(--p2)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,7vw,96px);align-items:center}
+#contato p+p{margin-top:12px;color:var(--t)}
+form{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:18px;background:var(--p);border:1px solid var(--l);border-radius:12px;padding:clamp(20px,3vw,32px)}
+label{display:grid;gap:7px;font-weight:600;font-size:16px}
+.f{grid-column:1/-1}
+input{width:100%;min-height:52px;padding:10px 14px;border:1px solid #74747c;border-radius:8px;background:#1d1d20;color:#fff;font:17px Inter,sans-serif}
+input::placeholder{color:#a0a0a8;opacity:1}
+.claro{background:var(--c);color:var(--p)}
+.claro em{color:var(--vt)}.claro h2+p{color:#4a4a50}
+#loja{background:#fff}
+#loja address{font-style:normal;font-size:21px;margin:18px 0 26px}
+table{width:100%;border-collapse:collapse;font-size:19px}
+th,td{text-align:left;padding:16px 0;border-bottom:1px solid #cfcfca;font-weight:400}td{text-align:right;font-weight:700}
+tr.h th{font-weight:700}
+#loja small{display:block;margin-top:14px;font-size:16px;color:#4a4a50}
+footer{padding-block:48px;font-size:16px;color:var(--t)}
+footer .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
+footer .logo{color:#fff;margin-bottom:14px}footer h3{color:#fff;font-size:24px;margin-bottom:12px}
+footer p+p{margin-top:8px}footer .f{max-width:none;border-top:1px solid var(--l);padding-top:24px}
+#bar{display:none}
+@media(max-width:860px){
+nav,header .b{display:none}
+.logo{margin:0}header .w{height:64px}
+.st .w{justify-content:center}.st a{display:none}
+#inicio>img{position:static;display:block;width:100%;height:auto;aspect-ratio:1.45;object-position:80% 60%}
+#inicio::after{display:none}
+#inicio .w{min-height:0;padding-block:28px 36px;gap:18px}
+#inicio p{font-size:18px}#inicio .b{display:none}
+.fx ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}.fx li{font-size:28px}.fx li:last-child{grid-column:1/-1}
+.duo,footer .w{grid-template-columns:minmax(0,1fr)}
+body{padding-bottom:78px}
+#bar{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:12px 18px;background:var(--p);border-top:1px solid var(--l)}
+#bar .b{width:100%}
+}
+@media(min-width:601px) and (max-width:860px){#inicio>img{aspect-ratio:2.1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nf{margin:18px 0 28px}
