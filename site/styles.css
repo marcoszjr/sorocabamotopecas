@@ -1,90 +1,107 @@
-/* Sorocaba Moto Peças v10 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v10") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v10") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--v:#8fd33e;--v2:#a8e35f;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
+/* Sorocaba Moto Peças v11 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v11") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v11") format("woff2");font-weight:100 900;font-display:swap}
+/* Escala única do site. Mude aqui, não nas regras abaixo.
+   Fontes: Bebas Neue só em títulos (t1, t2, t3); Inter em todo o resto (texto e apoio, pesos 400 e 600).
+   Espaços: múltiplos de 8. */
+:root{color-scheme:light;
+--verde:#8fd33e;--verde-claro:#a8e35f;--preto:#0e0e10;--grafite:#18181a;--branco:#fff;--gelo:#f3f3f1;
+--apoio-escuro:#c6c6cb;--apoio-claro:#4a4a50;--linha:#3b3b40;--campo:#74747c;
+--t1:clamp(64px,7.6vw,112px);--t2:clamp(44px,5vw,64px);--t3:30px;--texto:18px;--apoio:16px;
+--e1:8px;--e2:16px;--e3:24px;--e4:32px;--e5:48px;--secao:clamp(64px,7vw,96px);
+--raio:8px;--fio:2px solid var(--preto);--titulo:"Bebas Neue",Impact,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--p);color:#fff;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
-h1,h2,h3,.logo{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
-h1{font-size:clamp(66px,7.6vw,112px);line-height:.86}
-h2{font-size:clamp(44px,5.4vw,72px)}
-h3{font-size:30px}
-em{font-style:normal;color:var(--v)}
-p{margin:0;max-width:60ch}a{color:inherit}
-svg{flex:none}
-:focus-visible{outline:3px solid var(--v);outline-offset:3px}
-.claro :focus-visible,.fx :focus-visible{outline-color:var(--p)}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--v);color:var(--p);font:700 17px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer}
-.b:hover{background:var(--v2)}
-.b.o{background:none;color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}.b.o:hover{background:var(--c)}
-.b.k{background:var(--p);color:#fff}.b.k:hover{background:#333338}
-.st{background:var(--v);color:var(--p);font-size:15px;font-weight:600}
-.st .w{display:flex;justify-content:space-between;gap:4px 24px;padding-block:8px}
-.st a{text-underline-offset:3px}
-header{position:sticky;top:0;z-index:5;background:var(--p);border-bottom:1px solid #29292d}
-header .w{display:flex;align-items:center;gap:30px;height:72px}
-.logo{display:flex;align-items:center;gap:12px;font-size:28px;text-decoration:none;margin-right:auto;white-space:nowrap}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--preto);color:var(--branco);font:400 var(--texto)/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+h1,h2,h3,.logo,dt,.fx li{font:400 var(--t3)/1 var(--titulo);margin:0;text-wrap:balance}
+h1{font-size:var(--t1);line-height:.9}
+h2{font-size:var(--t2)}
+em{font-style:normal;color:var(--verde)}
+p,ul,dl,dd{margin:0;padding:0}
+p{max-width:56ch}ul{list-style:none}a{color:inherit;text-underline-offset:3px}svg{flex:none}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.claro :focus-visible,.fx :focus-visible{outline-color:var(--preto)}
+
+.b{display:inline-flex;align-items:center;justify-content:center;gap:var(--e1);min-height:52px;padding:var(--e1) var(--e3);border-radius:var(--raio);background:var(--verde);color:var(--preto);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.b:hover{background:var(--verde-claro)}
+.b.k{background:var(--preto);color:var(--branco)}.b.k:hover{background:var(--linha)}
+.b.o{background:none;box-shadow:inset 0 0 0 2px var(--preto)}.b.o:hover{background:var(--gelo)}
+.acoes{display:flex;flex-wrap:wrap;gap:var(--e2)}
+
+.st{background:var(--verde);color:var(--preto);font-size:var(--apoio);font-weight:600}
+.st .w{display:flex;justify-content:space-between;gap:var(--e3);padding-block:var(--e1)}
+header{position:sticky;top:0;z-index:5;background:var(--preto)}
+header .w{display:flex;align-items:center;gap:var(--e4);height:72px}
+header .b{min-height:48px}
+.logo{display:flex;align-items:center;gap:var(--e2);text-decoration:none;white-space:nowrap}
+header .logo{margin-right:auto}
 .logo img{width:64px;height:52px}
-nav{display:flex;gap:28px}nav a{font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{color:var(--v)}
-header .b{min-height:46px;padding:10px 18px;font-size:16px}
+nav{display:flex;gap:var(--e4)}
+nav a{font-weight:600;text-decoration:none;padding:var(--e1) 0;white-space:nowrap}nav a:hover{color:var(--verde)}
+
 #inicio{position:relative;overflow:hidden}
 #inicio>img{position:absolute;inset:0 0 0 50%;width:50%;height:100%;object-fit:cover;object-position:0 50%}
-#inicio .w{position:relative;z-index:1;display:grid;gap:26px;justify-items:start;align-content:center;min-height:min(600px,calc(100svh - 190px));padding-block:56px}
-#inicio p{font-size:20px;max-width:35ch}
-.fx{background:var(--v);color:var(--p)}
-.fx{padding-block:44px}
-.fx ul{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 32px}
-.fx li{font:400 clamp(26px,2.2vw,32px)/1 "Bebas Neue",Impact,sans-serif;border-top:4px solid var(--p);padding-top:14px}
-.s{padding-block:clamp(64px,8vw,104px)}
-.s h2+p{margin-top:14px;font-size:19px;color:var(--t)}
-#contato{background:var(--p2)}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px clamp(36px,7vw,96px);align-items:center}
-#contato p+p{margin-top:12px;color:var(--t)}
-form{display:grid;grid-template-columns:minmax(0,1fr) 116px;gap:18px;background:var(--p);border:1px solid var(--l);border-radius:12px;padding:clamp(20px,3vw,32px)}
-label{display:grid;gap:7px;font-weight:600;font-size:16px}
+#inicio .w{position:relative;z-index:1;display:grid;gap:var(--e3);justify-items:start;align-content:center;min-height:min(600px,calc(100svh - 190px));padding-block:var(--e5)}
+#inicio p{max-width:min(40ch,calc(50vw - 72px))}
+
+.s{padding-block:var(--secao)}
+.s h2+p,.s h2+address{margin-top:var(--e2)}
+.s p{color:var(--apoio-escuro)}
+.s p+p{margin-top:var(--e2)}
+.claro{background:var(--gelo);color:var(--preto)}.claro p{color:var(--apoio-claro)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) clamp(32px,7vw,96px);align-items:start}
+.duo .b{margin-top:var(--e4)}
+.fx{background:var(--verde);color:var(--preto)}
+.fx ul{margin-top:var(--e4);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3)}
+.fx li{border-top:var(--fio);padding-top:var(--e2)}
+
+#contato{background:var(--grafite)}
+form{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:var(--e3) var(--e2);background:var(--preto);border-radius:var(--raio);padding:clamp(16px,3vw,32px)}
+.duo form .b{margin-top:0}
+label{display:grid;gap:var(--e1);font-size:var(--apoio);font-weight:600}
 .f{grid-column:1/-1}
-input{width:100%;min-height:52px;padding:10px 14px;border:1px solid #74747c;border-radius:8px;background:#1d1d20;color:#fff;font:17px Inter,sans-serif}
-input::placeholder{color:#a0a0a8;opacity:1}
-.claro{background:var(--c);color:var(--p)}
-.claro em{color:var(--vt)}.claro h2+p{color:#4a4a50}
-#empresas .b{margin-top:26px}
-#empresas dl{margin:0}
-#empresas dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 24px;border-top:4px solid var(--v);padding:16px 0 24px}
-#empresas dt{font:400 34px/1 "Bebas Neue",Impact,sans-serif;grid-row:1/5}
-#empresas dd{margin:0;font-size:19px;font-weight:600;grid-column:2}
-#loja{background:#fff}
-#loja .w>img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:clamp(32px,5vw,56px)}
-footer .w img{display:block;width:147px;height:120px;margin-bottom:18px}
-#loja .b{margin:0 8px 12px 0;vertical-align:top}
-#loja address{font-style:normal;font-size:21px;margin:18px 0 26px}
-table{width:100%;border-collapse:collapse;font-size:19px}
-th,td{text-align:left;padding:16px 0;border-bottom:1px solid #cfcfca;font-weight:400}td{text-align:right;font-weight:700}
-tr.h th{font-weight:700}
-#loja small{display:block;margin-top:14px;font-size:16px;color:#4a4a50}
-footer{padding-block:48px;font-size:16px;color:var(--t)}
-footer .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 48px}
-footer .logo{color:#fff;margin-bottom:14px}footer h3{color:#fff;font-size:24px;margin-bottom:12px}
-footer p+p{margin-top:8px}footer .f{max-width:none;border-top:1px solid var(--l);padding-top:24px}
+input{width:100%;min-height:52px;padding:var(--e1) var(--e2);border:1px solid var(--campo);border-radius:var(--raio);background:var(--grafite);color:var(--branco);font:400 var(--texto) Inter,sans-serif}
+input::placeholder{color:var(--apoio-escuro);opacity:.8}
+
+#empresas dl div,tr{border-top:var(--fio)}
+#empresas dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--e3);padding-block:var(--e2) var(--e4)}
+#empresas dl div:last-child{padding-bottom:0}
+#empresas dt{grid-row:1/5}
+#empresas dd{grid-column:2}#empresas dd+dd{margin-top:var(--e1)}
+
+#loja{background:var(--branco)}
+#loja .w>img{display:block;width:100%;height:auto;border-radius:var(--raio);margin-bottom:var(--e5)}
+#loja address{font-style:normal}
+#loja .acoes{margin-top:var(--e4)}#loja .acoes .b{margin-top:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:var(--e2) 0;font-weight:400}td{text-align:right;font-weight:600}
+#loja small{display:block;font-size:var(--apoio);color:var(--apoio-claro)}
+
+footer{padding-block:var(--secao) var(--e4);font-size:var(--apoio);color:var(--apoio-escuro)}
+footer .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e5) var(--e4)}
+footer .w img{display:block;width:147px;height:120px;margin-bottom:var(--e2)}
+footer h3,footer .logo{color:var(--branco);margin-bottom:var(--e2)}
+footer p+p{margin-top:var(--e1)}
+footer .f{max-width:none;border-top:1px solid var(--linha);padding-top:var(--e3)}
 #bar{display:none}
-@media(max-width:1080px){
-nav{display:none}
-#inicio p{max-width:calc(50vw - 64px)}
-}
+.nf{margin:var(--e2) 0 var(--e4)}
+
+@media(max-width:1080px){nav{display:none}}
 @media(max-width:860px){
-nav,header .b{display:none}
-.logo{margin:0}header .w{height:64px}
-.st .w{justify-content:center}.st a{display:none}
-#inicio>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/10;object-position:0 50%}
-#inicio .w{min-height:0;padding-block:28px 36px;gap:18px}
-#inicio p{font-size:18px;max-width:46ch}#inicio .b{display:none}
-.fx ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}.fx li{font-size:28px}
+:root{--t3:28px}
+header .b,.st a,#inicio .b{display:none}
+.st .w{justify-content:center}
+header .w{height:64px}
+#inicio>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/10}
+#inicio .w{min-height:0;gap:var(--e2);padding-block:var(--e4) var(--e5)}
+#inicio p{max-width:46ch}
+.fx ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .duo,footer .w{grid-template-columns:minmax(0,1fr)}
-body{padding-bottom:78px}
-#bar{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:12px 18px;background:var(--p);border-top:1px solid var(--l)}
+body{padding-bottom:76px}
+#bar{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:12px 16px;background:var(--preto);border-top:1px solid var(--linha)}
 #bar .b{width:100%}
 }
 @media(min-width:601px) and (max-width:860px){#inicio>img{aspect-ratio:2}}
-@media(max-width:480px){#empresas dl div{grid-template-columns:minmax(0,1fr)}#empresas dt{grid-row:auto;margin-bottom:6px}#empresas dd{grid-column:1}}
+@media(max-width:480px){#empresas dl div{grid-template-columns:minmax(0,1fr)}#empresas dt{grid-row:auto;margin-bottom:var(--e1)}#empresas dd{grid-column:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.nf{margin:18px 0 28px}

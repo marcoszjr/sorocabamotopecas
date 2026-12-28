@@ -4,6 +4,7 @@ Cada mudança publicada sobe a versão (`scripts/nova-versao.py`). Mais recente 
 
 | Versão | Data | Mudanças |
 |---|---|---|
+| v11 | 28/12/2026 | Revisão geral: escala única de fontes, espaços e cores |
 | v10 | 28/12/2026 | Botão do Instagram na seção da loja e no rodapé |
 | v9 | 28/12/2026 | Volta o verde original do site |
 | v8 | 28/12/2026 | Logo oficial, fotos da oficina e da fachada, telefone fixo, verde da marca e mensagens do WhatsApp reescritas |
