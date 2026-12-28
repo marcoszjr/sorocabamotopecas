@@ -1,6 +1,6 @@
-/* Sorocaba Moto Peças v15 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v15") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v15") format("woff2");font-weight:100 900;font-display:swap}
+/* Sorocaba Moto Peças v16 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v16") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v16") format("woff2");font-weight:100 900;font-display:swap}
 /* Escala única do site. Mude aqui, não nas regras abaixo.
    Fontes: Bebas Neue só em títulos (t1, t2, t3); Inter em todo o resto (texto e apoio, pesos 400 e 600).
    Grade: toda seção usa 4 colunas (.g4) ou 2 metades (.duo) com o mesmo vão, para os eixos coincidirem.
@@ -16,12 +16,14 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--topo);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--preto);color:var(--branco);font:400 var(--texto)/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:calc(1320px + 2*var(--margem));margin:auto;padding-inline:var(--margem)}
+.w{max-width:calc(1440px + 2*var(--margem));margin:auto;padding-inline:var(--margem)}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e4) var(--vao)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) var(--vao);align-items:start}
 h1,h2,h3,.logo,dt,.fx li{font:400 var(--t3)/1 var(--titulo);margin:0;text-wrap:balance}
 h1{font-size:var(--t1);line-height:.9}
 h2{font-size:var(--t2)}
+/* M, N, E e F têm uma folga à esquerda no desenho da letra; aqui ela sai para o título alinhar com o texto. */
+h1,#oficina h2,#empresas h2,#contato h2{margin-left:-.034em}
 em{font-style:normal;color:var(--verde)}
 p,ul,dl,dd{margin:0;padding:0}
 p{max-width:48ch;text-wrap:pretty}ul{list-style:none}a{color:inherit;text-underline-offset:3px}svg{flex:none}
@@ -53,11 +55,13 @@ nav a:hover::after,nav [aria-current]::after{transform:none}
 #menu[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
 #menu[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 
-#inicio{position:relative;overflow:hidden}
-#inicio>.foto{position:absolute;inset:0 0 0 calc(50% + var(--vao)/2);overflow:hidden}
-#inicio>.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:82% 50%}
-#inicio .w{position:relative;z-index:1;display:grid;gap:var(--e3);justify-items:start;align-content:center;min-height:clamp(440px,min(44vw,100svh - 170px),760px);padding-block:var(--e5)}
-#inicio p,#inicio .acoes{max-width:calc(50vw - var(--margem) - var(--vao)/2)}#inicio p{width:40ch}
+/* Abertura: a foto fica dentro da mesma margem do resto da página, dos dois lados. */
+#inicio{overflow:hidden}
+#inicio .w{align-items:stretch;padding-block:var(--e3) var(--e5)}
+#inicio .texto{display:grid;gap:var(--e3);justify-items:start;align-content:center;min-height:clamp(400px,min(38vw,100svh - 200px),680px);padding-block:var(--e4)}
+#inicio p{max-width:40ch}
+.foto{position:relative;overflow:hidden;border-radius:var(--raio)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:90% 50%}
 
 .s{padding-block:var(--secao)}
 .s h2+p,.s h2+address{margin-top:var(--e2)}
@@ -117,10 +121,10 @@ footer .fim{max-width:none;margin-top:var(--e5);border-top:1px solid var(--linha
 @media(prefers-reduced-motion:no-preference){
 .b{transition:transform .25s var(--curva),box-shadow .25s var(--curva)}
 body::after{content:"";position:fixed;z-index:9;inset:0 -30vw;background:var(--verde);pointer-events:none;transform:translateX(130%) skewX(-14deg);animation:faixa .55s cubic-bezier(.6,0,.2,1)}
-#inicio .w>*{animation:chega .6s .25s var(--curva) both}
-#inicio .w>:nth-child(2){animation-delay:.33s}
-#inicio .w>:nth-child(3){animation-delay:.41s}
-#inicio>.foto img{animation:encosta .8s .2s var(--curva) both}
+#inicio .texto>*{animation:chega .6s .25s var(--curva) both}
+#inicio .texto>:nth-child(2){animation-delay:.33s}
+#inicio .texto>:nth-child(3){animation-delay:.41s}
+.foto img{animation:encosta .8s .2s var(--curva) both}
 .anima .s :is(h2,.i,.g4>div:not(.i),.duo>*,.quadro){transition:transform .55s var(--curva),opacity .3s}
 .anima .s:not(.visto) :is(h2,.i,.g4>div:not(.i),.duo>*,.quadro){opacity:0;transform:translateX(-70px) skewX(8deg)}
 .anima .visto :is(.i:nth-child(2),.duo>:nth-child(2)){transition-delay:.07s}
@@ -153,9 +157,11 @@ nav a::after{display:none}nav [aria-current],nav a:hover{color:var(--verde)}
 @media(max-width:860px){
 :root{--topo:64px}
 header .b,#inicio .b[data-zap]{display:none}
-#inicio>.foto{position:static;width:100%;aspect-ratio:16/10;max-height:44svh}
-#inicio .w{min-height:0;gap:var(--e2);padding-block:var(--e4)}
-#inicio p,#inicio .acoes{max-width:none}#inicio p{width:auto}
+#inicio .w{gap:var(--e4);padding-block:var(--e2) var(--e2)}
+#inicio .texto{order:1;min-height:0;gap:var(--e2);padding-block:0 var(--e3)}
+#inicio p{max-width:46ch}
+.foto{aspect-ratio:16/10;max-height:44svh;width:100%}
+#oficina .quadro{order:-1}
 .duo{grid-template-columns:minmax(0,1fr)}
 body{padding-bottom:76px}
 #bar{display:block;position:fixed;inset:auto 0 0;z-index:4;padding:12px var(--margem);background:var(--preto);border-top:1px solid var(--linha)}

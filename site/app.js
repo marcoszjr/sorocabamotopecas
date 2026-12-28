@@ -1,4 +1,4 @@
-// Sorocaba Moto Peças v15 · 2026-12-28
+// Sorocaba Moto Peças v16 · 2026-12-28
 {
 // Dados da loja: número do WhatsApp (55 + DDD) e horário de cada dia (1 = segunda, 6 = sábado; 7.5 = 7h30).
 // O endereço e os horários escritos na página ficam em index.html.
