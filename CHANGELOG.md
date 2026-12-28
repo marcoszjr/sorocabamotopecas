@@ -4,6 +4,7 @@ Cada mudança publicada sobe a versão (`scripts/nova-versao.py`). Mais recente 
 
 | Versão | Data | Mudanças |
 |---|---|---|
+| v8 | 28/12/2026 | Logo oficial, fotos da oficina e da fachada, telefone fixo, verde da marca e mensagens do WhatsApp reescritas |
 | v7 | 28/12/2026 | Atendimento corporativo: manutenção, moto reserva, contratos e cobrança |
 | v6 | 28/12/2026 | Seção de atendimento corporativo: empresas e seguradoras |
 | v5 | 28/12/2026 | Sábado das 7h30 às 12h |

@@ -1,13 +1,13 @@
-/* Sorocaba Moto Peças v7 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v7") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v7") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--v:#8fd33e;--v2:#a8e35f;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
+/* Sorocaba Moto Peças v8 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v8") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v8") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--v:#badd16;--v2:#cdee3a;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--p);color:#fff;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 .w{max-width:1240px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
 h1,h2,h3,.logo{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;text-wrap:balance}
-h1{font-size:clamp(66px,8.4vw,124px);line-height:.86}
+h1{font-size:clamp(66px,7.6vw,112px);line-height:.86}
 h2{font-size:clamp(44px,5.4vw,72px)}
 h3{font-size:30px}
 em{font-style:normal;color:var(--v)}
@@ -24,12 +24,11 @@ svg{flex:none}
 header{position:sticky;top:0;z-index:5;background:var(--p);border-bottom:1px solid #29292d}
 header .w{display:flex;align-items:center;gap:30px;height:72px}
 .logo{display:flex;align-items:center;gap:12px;font-size:28px;text-decoration:none;margin-right:auto;white-space:nowrap}
-.logo img{width:46px;height:46px}
+.logo img{width:64px;height:52px}
 nav{display:flex;gap:28px}nav a{font-weight:600;text-decoration:none;padding:10px 0}nav a:hover{color:var(--v)}
 header .b{min-height:46px;padding:10px 18px;font-size:16px}
 #inicio{position:relative;overflow:hidden}
-#inicio>img{position:absolute;inset:0 0 0 auto;width:66%;height:100%;object-fit:cover;object-position:62% 60%}
-#inicio::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0e10 34%,#0e0e10d9 44%,#0e0e1000 66%)}
+#inicio>img{position:absolute;inset:0 0 0 50%;width:50%;height:100%;object-fit:cover;object-position:0 50%}
 #inicio .w{position:relative;z-index:1;display:grid;gap:26px;justify-items:start;align-content:center;min-height:min(600px,calc(100svh - 190px));padding-block:56px}
 #inicio p{font-size:20px;max-width:35ch}
 .fx{background:var(--v);color:var(--p)}
@@ -54,6 +53,8 @@ input::placeholder{color:#a0a0a8;opacity:1}
 #empresas dt{font:400 34px/1 "Bebas Neue",Impact,sans-serif;grid-row:1/5}
 #empresas dd{margin:0;font-size:19px;font-weight:600;grid-column:2}
 #loja{background:#fff}
+#loja .w>img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:clamp(32px,5vw,56px)}
+footer .w img{display:block;width:147px;height:120px;margin-bottom:18px}
 #loja address{font-style:normal;font-size:21px;margin:18px 0 26px}
 table{width:100%;border-collapse:collapse;font-size:19px}
 th,td{text-align:left;padding:16px 0;border-bottom:1px solid #cfcfca;font-weight:400}td{text-align:right;font-weight:700}
@@ -66,24 +67,22 @@ footer p+p{margin-top:8px}footer .f{max-width:none;border-top:1px solid var(--l)
 #bar{display:none}
 @media(max-width:1080px){
 nav{display:none}
-#inicio>img{width:58%}
-#inicio::after{background:linear-gradient(90deg,#0e0e10 43%,#0e0e10d9 54%,#0e0e1000 76%)}
+#inicio p{max-width:calc(50vw - 64px)}
 }
 @media(max-width:860px){
 nav,header .b{display:none}
 .logo{margin:0}header .w{height:64px}
 .st .w{justify-content:center}.st a{display:none}
-#inicio>img{position:static;display:block;width:100%;height:auto;aspect-ratio:1.45;object-position:80% 60%}
-#inicio::after{display:none}
+#inicio>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/10;object-position:0 50%}
 #inicio .w{min-height:0;padding-block:28px 36px;gap:18px}
-#inicio p{font-size:18px}#inicio .b{display:none}
+#inicio p{font-size:18px;max-width:46ch}#inicio .b{display:none}
 .fx ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}.fx li{font-size:28px}
 .duo,footer .w{grid-template-columns:minmax(0,1fr)}
 body{padding-bottom:78px}
 #bar{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:12px 18px;background:var(--p);border-top:1px solid var(--l)}
 #bar .b{width:100%}
 }
-@media(min-width:601px) and (max-width:860px){#inicio>img{aspect-ratio:2.1}}
+@media(min-width:601px) and (max-width:860px){#inicio>img{aspect-ratio:2}}
 @media(max-width:480px){#empresas dl div{grid-template-columns:minmax(0,1fr)}#empresas dt{grid-row:auto;margin-bottom:6px}#empresas dd{grid-column:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .nf{margin:18px 0 28px}
