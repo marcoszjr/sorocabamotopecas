@@ -51,7 +51,7 @@ input::placeholder{color:#a0a0a8;opacity:1}
 #empresas .b{margin-top:26px}
 #empresas dl{margin:0}
 #empresas dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 24px;border-top:4px solid var(--v);padding:16px 0 24px}
-#empresas dt{font:400 34px/1 "Bebas Neue",Impact,sans-serif;grid-row:1/4}
+#empresas dt{font:400 34px/1 "Bebas Neue",Impact,sans-serif;grid-row:1/5}
 #empresas dd{margin:0;font-size:19px;font-weight:600;grid-column:2}
 #loja{background:#fff}
 #loja address{font-style:normal;font-size:21px;margin:18px 0 26px}
@@ -84,5 +84,6 @@ body{padding-bottom:78px}
 #bar .b{width:100%}
 }
 @media(min-width:601px) and (max-width:860px){#inicio>img{aspect-ratio:2.1}}
+@media(max-width:480px){#empresas dl div{grid-template-columns:minmax(0,1fr)}#empresas dt{grid-row:auto;margin-bottom:6px}#empresas dd{grid-column:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .nf{margin:18px 0 28px}
