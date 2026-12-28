@@ -1,6 +1,6 @@
-/* Sorocaba Moto Peças v14 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v14") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v14") format("woff2");font-weight:100 900;font-display:swap}
+/* Sorocaba Moto Peças v15 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v15") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v15") format("woff2");font-weight:100 900;font-display:swap}
 /* Escala única do site. Mude aqui, não nas regras abaixo.
    Fontes: Bebas Neue só em títulos (t1, t2, t3); Inter em todo o resto (texto e apoio, pesos 400 e 600).
    Grade: toda seção usa 4 colunas (.g4) ou 2 metades (.duo) com o mesmo vão, para os eixos coincidirem.
@@ -75,7 +75,6 @@ nav a:hover::after,nav [aria-current]::after{transform:none}
 dl.g4{margin:0}
 
 .fx{background:var(--grafite)}
-.fx .b{margin-top:var(--e5)}
 
 /* Empresas: a única seção verde e a única com título no tamanho t1, para ser o destaque da página. */
 #empresas h2{font-size:var(--t1);line-height:.9}
@@ -166,6 +165,6 @@ body{padding-bottom:76px}
 .st a{display:none}
 .g4{grid-template-columns:minmax(0,1fr);gap:var(--e3)}
 .fx .g4{gap:var(--e2)}
-.s .acoes .b,.fx .b,#oficina .b,#empresas .b,#inicio .acoes .b,#inicio .acoes{width:100%}
+.s .acoes .b,#oficina .b,#empresas .b,#inicio .acoes .b,#inicio .acoes{width:100%}
 }
 @media(max-width:359px){.logo{font-size:23px}.logo{gap:var(--e1)}.logo img{width:49px;height:40px}:root{--t1:50px}}
