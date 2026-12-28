@@ -4,6 +4,7 @@ Cada mudança publicada sobe a versão (`scripts/nova-versao.py`). Mais recente 
 
 | Versão | Data | Mudanças |
 |---|---|---|
+| v7 | 28/12/2026 | Atendimento corporativo: manutenção, contratos e cobrança |
 | v6 | 28/12/2026 | Seção de atendimento corporativo: empresas e seguradoras |
 | v5 | 28/12/2026 | Sábado das 7h30 às 12h |
 | v4 | 28/12/2026 | Primeira versão no repositório: página de contato com WhatsApp, serviços, endereço e horário |

@@ -1,6 +1,6 @@
-/* Sorocaba Moto Peças v6 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v6") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v6") format("woff2");font-weight:100 900;font-display:swap}
+/* Sorocaba Moto Peças v7 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v7") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v7") format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--v:#8fd33e;--v2:#a8e35f;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -49,8 +49,10 @@ input::placeholder{color:#a0a0a8;opacity:1}
 .claro{background:var(--c);color:var(--p)}
 .claro em{color:var(--vt)}.claro h2+p{color:#4a4a50}
 #empresas .b{margin-top:26px}
-#empresas ul{list-style:none;margin:0;padding:0}
-#empresas li{font:400 clamp(34px,3.6vw,48px)/1 "Bebas Neue",Impact,sans-serif;border-top:4px solid var(--v);padding:18px 0 24px}
+#empresas dl{margin:0}
+#empresas dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 24px;border-top:4px solid var(--v);padding:16px 0 24px}
+#empresas dt{font:400 34px/1 "Bebas Neue",Impact,sans-serif;grid-row:1/4}
+#empresas dd{margin:0;font-size:19px;font-weight:600;grid-column:2}
 #loja{background:#fff}
 #loja address{font-style:normal;font-size:21px;margin:18px 0 26px}
 table{width:100%;border-collapse:collapse;font-size:19px}
