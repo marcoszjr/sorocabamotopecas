@@ -1,6 +1,6 @@
-/* Sorocaba Moto Peças v11 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v11") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v11") format("woff2");font-weight:100 900;font-display:swap}
+/* Sorocaba Moto Peças v12 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v12") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v12") format("woff2");font-weight:100 900;font-display:swap}
 /* Escala única do site. Mude aqui, não nas regras abaixo.
    Fontes: Bebas Neue só em títulos (t1, t2, t3); Inter em todo o resto (texto e apoio, pesos 400 e 600).
    Espaços: múltiplos de 8. */
@@ -21,7 +21,7 @@ em{font-style:normal;color:var(--verde)}
 p,ul,dl,dd{margin:0;padding:0}
 p{max-width:56ch}ul{list-style:none}a{color:inherit;text-underline-offset:3px}svg{flex:none}
 :focus-visible{outline:3px solid var(--verde);outline-offset:3px}
-.claro :focus-visible,.fx :focus-visible{outline-color:var(--preto)}
+.claro :focus-visible,.verde :focus-visible{outline-color:var(--preto)}
 
 .b{display:inline-flex;align-items:center;justify-content:center;gap:var(--e1);min-height:52px;padding:var(--e1) var(--e3);border-radius:var(--raio);background:var(--verde);color:var(--preto);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
 .b:hover{background:var(--verde-claro)}
@@ -44,6 +44,9 @@ nav a{font-weight:600;text-decoration:none;padding:var(--e1) 0;white-space:nowra
 #inicio>img{position:absolute;inset:0 0 0 50%;width:50%;height:100%;object-fit:cover;object-position:0 50%}
 #inicio .w{position:relative;z-index:1;display:grid;gap:var(--e3);justify-items:start;align-content:center;min-height:min(600px,calc(100svh - 190px));padding-block:var(--e5)}
 #inicio p{max-width:min(40ch,calc(50vw - 72px))}
+#inicio .acoes{max-width:calc(50vw - 72px)}
+
+#inicio .b.o{box-shadow:inset 0 0 0 2px var(--branco);color:var(--branco)}#inicio .b.o:hover{background:var(--linha)}
 
 .s{padding-block:var(--secao)}
 .s h2+p,.s h2+address{margin-top:var(--e2)}
@@ -52,9 +55,10 @@ nav a{font-weight:600;text-decoration:none;padding:var(--e1) 0;white-space:nowra
 .claro{background:var(--gelo);color:var(--preto)}.claro p{color:var(--apoio-claro)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) clamp(32px,7vw,96px);align-items:start}
 .duo .b{margin-top:var(--e4)}
-.fx{background:var(--verde);color:var(--preto)}
+.verde{background:var(--verde);color:var(--preto)}.verde p{color:inherit}
+.fx{background:var(--grafite)}
 .fx ul{margin-top:var(--e4);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3)}
-.fx li{border-top:var(--fio);padding-top:var(--e2)}
+.fx li{border-top:2px solid var(--verde);padding-top:var(--e2)}
 
 #contato{background:var(--grafite)}
 form{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:var(--e3) var(--e2);background:var(--preto);border-radius:var(--raio);padding:clamp(16px,3vw,32px)}
@@ -64,11 +68,16 @@ label{display:grid;gap:var(--e1);font-size:var(--apoio);font-weight:600}
 input{width:100%;min-height:52px;padding:var(--e1) var(--e2);border:1px solid var(--campo);border-radius:var(--raio);background:var(--grafite);color:var(--branco);font:400 var(--texto) Inter,sans-serif}
 input::placeholder{color:var(--apoio-escuro);opacity:.8}
 
+/* Empresas: a única seção verde e a única com título no tamanho t1, para ser o destaque da página. */
+#empresas h2{font-size:var(--t1);line-height:.9}
+#empresas .duo{margin-top:var(--e3);align-items:center}
+#empresas .duo .b{margin-top:0}
+#empresas .duo .acoes{justify-content:flex-end}
+#empresas dl{margin-top:var(--e5);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4) var(--e3)}
 #empresas dl div,tr{border-top:var(--fio)}
-#empresas dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--e3);padding-block:var(--e2) var(--e4)}
-#empresas dl div:last-child{padding-bottom:0}
-#empresas dt{grid-row:1/5}
-#empresas dd{grid-column:2}#empresas dd+dd{margin-top:var(--e1)}
+#empresas dl div{padding-top:var(--e2)}
+#empresas dt{margin-bottom:var(--e2)}
+#empresas dd+dd{margin-top:var(--e1)}
 
 #loja{background:var(--branco)}
 #loja .w>img{display:block;width:100%;height:auto;border-radius:var(--raio);margin-bottom:var(--e5)}
@@ -90,18 +99,18 @@ footer .f{max-width:none;border-top:1px solid var(--linha);padding-top:var(--e3)
 @media(max-width:1080px){nav{display:none}}
 @media(max-width:860px){
 :root{--t3:28px}
-header .b,.st a,#inicio .b{display:none}
+header .b,.st a,#inicio .b[data-zap]{display:none}
 .st .w{justify-content:center}
 header .w{height:64px}
 #inicio>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/10}
 #inicio .w{min-height:0;gap:var(--e2);padding-block:var(--e4) var(--e5)}
-#inicio p{max-width:46ch}
+#inicio p{max-width:46ch}#inicio .acoes{max-width:none}
 .fx ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-.duo,footer .w{grid-template-columns:minmax(0,1fr)}
+.duo,footer .w,#empresas dl{grid-template-columns:minmax(0,1fr)}
+#empresas .duo{gap:var(--e3)}#empresas .duo .acoes{justify-content:flex-start}
 body{padding-bottom:76px}
 #bar{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:12px 16px;background:var(--preto);border-top:1px solid var(--linha)}
 #bar .b{width:100%}
 }
 @media(min-width:601px) and (max-width:860px){#inicio>img{aspect-ratio:2}}
-@media(max-width:480px){#empresas dl div{grid-template-columns:minmax(0,1fr)}#empresas dt{grid-row:auto;margin-bottom:var(--e1)}#empresas dd{grid-column:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
