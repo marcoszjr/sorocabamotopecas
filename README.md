@@ -21,6 +21,7 @@ Variáveis opcionais: `CF_PAGES_PROJECT` (padrão `sorocabamotopecas`) e `CF_PAG
 
 - WhatsApp e horário usado no aviso de aberto ou fechado: início de `site/app.js`.
 - Textos, endereço, CNPJ, horários escritos e dados para o Google (JSON-LD): `site/index.html`.
+- Página da oficina: `site/oficina.html` (no ar, `/oficina`). O topo e o rodapé são repetidos nas duas páginas, então mude nas duas.
 
 ## Versão
 
@@ -34,4 +35,5 @@ Atualiza os arquivos de `site/`, o `VERSION` e o `CHANGELOG.md`. Rode também ao
 
 - `marca/` guarda o logo original (PDF CMYK) e a versão em SVG. O site usa `site/assets/logo.png`, gerado a partir dele, porque o SVG tem textura e pesa mais.
 - O verde do site é `#8fd33e`, o do modelo aprovado. Não trocar pelo verde do PDF do logo.
+- `placa.jpg` (foto inicial) é provisória: foi recortada de uma captura de tela do modelo, e o WhatsApp antigo da placa foi apagado. Trocar pela foto original quando houver.
 - `fachada.jpg` está em baixa resolução. Trocar quando houver uma foto maior.

@@ -1,116 +1,185 @@
-/* Sorocaba Moto Peças v12 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v12") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v12") format("woff2");font-weight:100 900;font-display:swap}
+/* Sorocaba Moto Peças v13 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v13") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v13") format("woff2");font-weight:100 900;font-display:swap}
 /* Escala única do site. Mude aqui, não nas regras abaixo.
    Fontes: Bebas Neue só em títulos (t1, t2, t3); Inter em todo o resto (texto e apoio, pesos 400 e 600).
+   Grade: toda seção usa 4 colunas (.g4) ou 2 metades (.duo) com o mesmo vão, para os eixos coincidirem.
    Espaços: múltiplos de 8. */
 :root{color-scheme:light;
---verde:#8fd33e;--verde-claro:#a8e35f;--preto:#0e0e10;--grafite:#18181a;--branco:#fff;--gelo:#f3f3f1;
+--verde:#8fd33e;--preto:#0e0e10;--grafite:#18181a;--branco:#fff;--gelo:#f3f3f1;
 --apoio-escuro:#c6c6cb;--apoio-claro:#4a4a50;--linha:#3b3b40;--campo:#74747c;
---t1:clamp(64px,7.6vw,112px);--t2:clamp(44px,5vw,64px);--t3:30px;--texto:18px;--apoio:16px;
---e1:8px;--e2:16px;--e3:24px;--e4:32px;--e5:48px;--secao:clamp(64px,7vw,96px);
---raio:8px;--fio:2px solid var(--preto);--titulo:"Bebas Neue",Impact,sans-serif}
+--t1:clamp(56px,3rem + 3.6vw,120px);--t2:clamp(40px,2rem + 2vw,68px);--t3:clamp(26px,1.5rem + .4vw,32px);
+--texto:clamp(16px,.95rem + .2vw,19px);--apoio:16px;
+--e1:8px;--e2:16px;--e3:24px;--e4:32px;--e5:40px;--secao:clamp(48px,2rem + 3.4vw,96px);
+--vao:clamp(16px,2.4vw,40px);--margem:clamp(16px,4vw,48px);--topo:72px;
+--raio:8px;--titulo:"Bebas Neue",Impact,sans-serif;--curva:cubic-bezier(.2,.7,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:var(--topo);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--preto);color:var(--branco);font:400 var(--texto)/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.w{max-width:calc(1320px + 2*var(--margem));margin:auto;padding-inline:var(--margem)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e4) var(--vao)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) var(--vao);align-items:start}
 h1,h2,h3,.logo,dt,.fx li{font:400 var(--t3)/1 var(--titulo);margin:0;text-wrap:balance}
 h1{font-size:var(--t1);line-height:.9}
 h2{font-size:var(--t2)}
 em{font-style:normal;color:var(--verde)}
 p,ul,dl,dd{margin:0;padding:0}
-p{max-width:56ch}ul{list-style:none}a{color:inherit;text-underline-offset:3px}svg{flex:none}
+p{max-width:48ch;text-wrap:pretty}ul{list-style:none}a{color:inherit;text-underline-offset:3px}svg{flex:none}
 :focus-visible{outline:3px solid var(--verde);outline-offset:3px}
 .claro :focus-visible,.verde :focus-visible{outline-color:var(--preto)}
 
-.b{display:inline-flex;align-items:center;justify-content:center;gap:var(--e1);min-height:52px;padding:var(--e1) var(--e3);border-radius:var(--raio);background:var(--verde);color:var(--preto);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
-.b:hover{background:var(--verde-claro)}
-.b.k{background:var(--preto);color:var(--branco)}.b.k:hover{background:var(--linha)}
-.b.o{background:none;box-shadow:inset 0 0 0 2px var(--preto)}.b.o:hover{background:var(--gelo)}
+/* Botões: ao passar o mouse, uma faixa inclinada atravessa o botão e troca a cor. */
+.b{--fundo:var(--verde);--letra:var(--preto);--faixa:var(--branco);--letra2:var(--preto);
+position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:var(--e1);min-height:52px;padding:var(--e1) var(--e3);border:0;border-radius:var(--raio);background:var(--fundo);color:var(--letra);font:600 var(--texto)/1.2 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:color .25s,transform .25s var(--curva)}
+.b::before{content:"";position:absolute;z-index:-1;inset:0 -20%;background:var(--faixa);transform:translateX(-112%) skewX(-18deg);transition:transform .45s var(--curva)}
+.b svg{transition:transform .35s var(--curva)}
+.b.k{--fundo:var(--preto);--letra:var(--branco);--faixa:var(--verde)}
+.verde .b.k{--faixa:var(--branco)}
+.b.o{--fundo:transparent;--letra:currentColor;--faixa:var(--preto);--letra2:var(--branco);box-shadow:inset 0 0 0 2px currentColor}
+#inicio .b.o{--letra:var(--branco);--faixa:var(--branco);--letra2:var(--preto);box-shadow:inset 0 0 0 2px var(--branco)}
+#loja .b.o{--letra:var(--preto);box-shadow:inset 0 0 0 2px var(--preto)}
+.b:active{transform:scale(.97)}
+@media(hover:hover){
+.b:hover{color:var(--letra2)}
+.b:hover::before{transform:translateX(0) skewX(-18deg)}
+.b:hover svg{transform:rotate(-10deg) scale(1.15)}
+}
 .acoes{display:flex;flex-wrap:wrap;gap:var(--e2)}
 
 .st{background:var(--verde);color:var(--preto);font-size:var(--apoio);font-weight:600}
 .st .w{display:flex;justify-content:space-between;gap:var(--e3);padding-block:var(--e1)}
-header{position:sticky;top:0;z-index:5;background:var(--preto)}
-header .w{display:flex;align-items:center;gap:var(--e4);height:72px}
+header{position:sticky;top:0;z-index:5;background:var(--preto);view-transition-name:topo}
+header .w{display:flex;align-items:center;gap:var(--vao);height:var(--topo)}
 header .b{min-height:48px}
 .logo{display:flex;align-items:center;gap:var(--e2);text-decoration:none;white-space:nowrap}
 header .logo{margin-right:auto}
 .logo img{width:64px;height:52px}
-nav{display:flex;gap:var(--e4)}
-nav a{font-weight:600;text-decoration:none;padding:var(--e1) 0;white-space:nowrap}nav a:hover{color:var(--verde)}
+nav{display:flex;gap:var(--vao)}
+nav a{position:relative;font-weight:600;text-decoration:none;padding:var(--e1) 0;white-space:nowrap}
+nav a::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--verde);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--curva)}
+nav a:hover::after,nav [aria-current]::after{transform:none}
+#menu{display:none;width:48px;height:48px;margin-right:-10px;padding:0;border:0;border-radius:var(--raio);background:none;color:inherit;cursor:pointer}
+#menu span{display:block;width:28px;height:3px;margin:6px auto;background:currentColor;transition:transform .3s var(--curva)}
+#menu[aria-expanded=true] span:first-child{transform:translateY(4.5px) rotate(45deg)}
+#menu[aria-expanded=true] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 
 #inicio{position:relative;overflow:hidden}
-#inicio>img{position:absolute;inset:0 0 0 50%;width:50%;height:100%;object-fit:cover;object-position:0 50%}
-#inicio .w{position:relative;z-index:1;display:grid;gap:var(--e3);justify-items:start;align-content:center;min-height:min(600px,calc(100svh - 190px));padding-block:var(--e5)}
-#inicio p{max-width:min(40ch,calc(50vw - 72px))}
-#inicio .acoes{max-width:calc(50vw - 72px)}
-
-#inicio .b.o{box-shadow:inset 0 0 0 2px var(--branco);color:var(--branco)}#inicio .b.o:hover{background:var(--linha)}
+#inicio>.foto{position:absolute;inset:0 0 0 calc(50% + var(--vao)/2);overflow:hidden}
+#inicio>.foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:82% 50%}
+#inicio .w{position:relative;z-index:1;display:grid;gap:var(--e3);justify-items:start;align-content:center;min-height:clamp(440px,min(44vw,100svh - 170px),760px);padding-block:var(--e5)}
+#inicio p,#inicio .acoes{max-width:calc(50vw - var(--margem) - var(--vao)/2)}#inicio p{width:40ch}
 
 .s{padding-block:var(--secao)}
 .s h2+p,.s h2+address{margin-top:var(--e2)}
+.s h2+.g4{margin-top:var(--e4)}
 .s p{color:var(--apoio-escuro)}
 .s p+p{margin-top:var(--e2)}
 .claro{background:var(--gelo);color:var(--preto)}.claro p{color:var(--apoio-claro)}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e5) clamp(32px,7vw,96px);align-items:start}
-.duo .b{margin-top:var(--e4)}
 .verde{background:var(--verde);color:var(--preto)}.verde p{color:inherit}
-.fx{background:var(--grafite)}
-.fx ul{margin-top:var(--e4);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--e3)}
-.fx li{border-top:2px solid var(--verde);padding-top:var(--e2)}
 
-#contato{background:var(--grafite)}
-form{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:var(--e3) var(--e2);background:var(--preto);border-radius:var(--raio);padding:clamp(16px,3vw,32px)}
-.duo form .b{margin-top:0}
-label{display:grid;gap:var(--e1);font-size:var(--apoio);font-weight:600}
-.f{grid-column:1/-1}
-input{width:100%;min-height:52px;padding:var(--e1) var(--e2);border:1px solid var(--campo);border-radius:var(--raio);background:var(--grafite);color:var(--branco);font:400 var(--texto) Inter,sans-serif}
-input::placeholder{color:var(--apoio-escuro);opacity:.8}
+/* Item com linha em cima; a linha se desenha quando a seção aparece. */
+.i{position:relative;padding-top:var(--e2)}
+.i::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--verde)}
+.verde .i::before,.claro .i::before{background:var(--preto)}
+.i dt+dd{margin-top:var(--e2)}.i dd+dd{margin-top:var(--e1)}
+dl.g4{margin:0}
+
+.fx,#como{background:var(--grafite)}
+.fx .b{margin-top:var(--e5)}
+#como dd{color:var(--apoio-escuro)}
 
 /* Empresas: a única seção verde e a única com título no tamanho t1, para ser o destaque da página. */
 #empresas h2{font-size:var(--t1);line-height:.9}
-#empresas .duo{margin-top:var(--e3);align-items:center}
-#empresas .duo .b{margin-top:0}
-#empresas .duo .acoes{justify-content:flex-end}
-#empresas dl{margin-top:var(--e5);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e4) var(--e3)}
-#empresas dl div,tr{border-top:var(--fio)}
-#empresas dl div{padding-top:var(--e2)}
-#empresas dt{margin-bottom:var(--e2)}
-#empresas dd+dd{margin-top:var(--e1)}
+#empresas dl{display:contents}
+#empresas .b{margin-top:var(--e3)}
+
+/* Página da oficina */
+#oficina .duo{margin-block:var(--e3) var(--e5);align-items:end}
+#oficina .acoes{justify-content:flex-end}
+.quadro{overflow:hidden;border-radius:var(--raio)}
+.quadro img{display:block;width:100%;height:auto}
+
+#contato{background:var(--grafite)}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,.35fr);gap:var(--e3) var(--e2);background:var(--preto);border-radius:var(--raio);padding:clamp(16px,2.4vw,32px)}
+label{display:grid;gap:var(--e1);font-size:var(--apoio);font-weight:600}
+.f{grid-column:1/-1}
+input{width:100%;min-height:52px;padding:var(--e1) var(--e2);border:1px solid var(--campo);border-radius:var(--raio);background:var(--grafite);color:var(--branco);font:400 var(--texto) Inter,sans-serif;transition:border-color .2s}
+input:hover,input:focus{border-color:var(--verde)}
+#como+#contato{background:var(--preto)}#como+#contato form{background:var(--grafite)}#como+#contato input{background:var(--preto)}
+input::placeholder{color:var(--apoio-escuro);opacity:.8}
 
 #loja{background:var(--branco)}
-#loja .w>img{display:block;width:100%;height:auto;border-radius:var(--raio);margin-bottom:var(--e5)}
+#loja .quadro{margin-bottom:var(--e5)}
 #loja address{font-style:normal}
-#loja .acoes{margin-top:var(--e4)}#loja .acoes .b{margin-top:0}
+#loja .acoes{margin-top:var(--e3)}
 table{width:100%;border-collapse:collapse}
+tr{border-top:2px solid var(--preto)}
 th,td{text-align:left;padding:var(--e2) 0;font-weight:400}td{text-align:right;font-weight:600}
 #loja small{display:block;font-size:var(--apoio);color:var(--apoio-claro)}
 
-footer{padding-block:var(--secao) var(--e4);font-size:var(--apoio);color:var(--apoio-escuro)}
-footer .w{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--e5) var(--e4)}
-footer .w img{display:block;width:147px;height:120px;margin-bottom:var(--e2)}
-footer h3,footer .logo{color:var(--branco);margin-bottom:var(--e2)}
+footer{padding-block:var(--secao) var(--e3);font-size:var(--apoio);color:var(--apoio-escuro)}
+footer .w>.g4>div>img{display:block;width:118px;height:96px;margin-bottom:var(--e2)}
+footer h3{color:var(--branco);margin-bottom:var(--e2)}
 footer p+p{margin-top:var(--e1)}
-footer .f{max-width:none;border-top:1px solid var(--linha);padding-top:var(--e3)}
+.junto{white-space:nowrap}
+footer .fim{max-width:none;margin-top:var(--e5);border-top:1px solid var(--linha);padding-top:var(--e3)}
 #bar{display:none}
 .nf{margin:var(--e2) 0 var(--e4)}
 
-@media(max-width:1080px){nav{display:none}}
+/* Movimento. A classe "anima" só existe quando o script carregou, então sem ele nada fica escondido. */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:sai .22s ease-in both}
+::view-transition-new(root){animation:entra .45s var(--curva) both}
+@keyframes sai{to{opacity:0}}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}}
+@keyframes sobe{from{opacity:0;transform:translateY(28px)}}
+@keyframes assenta{from{transform:scale(1.08)}}
+@keyframes abre{from{clip-path:inset(0 0 0 100%)}}
+@media(prefers-reduced-motion:no-preference){
+#inicio .w>*,#oficina h1,#oficina .duo{animation:sobe .7s var(--curva) both}
+#inicio .w>:nth-child(2),#oficina .duo{animation-delay:.1s}
+#inicio .w>:nth-child(3){animation-delay:.2s}
+#inicio>.foto{animation:abre .8s var(--curva) both}
+#inicio>.foto img{animation:assenta 1.6s var(--curva) both}
+.anima .s h2{clip-path:inset(-10% 100% -10% 0);transition:clip-path .7s var(--curva)}
+.anima .i::before{transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--curva)}
+.anima .i:nth-child(2)::before{transition-delay:.1s}.anima .i:nth-child(3)::before{transition-delay:.2s}.anima .i:nth-child(4)::before{transition-delay:.3s}
+.anima .quadro img{transform:scale(1.06);transition:transform 1.2s var(--curva)}
+.anima .visto h2{clip-path:inset(-10% 0 -10% 0)}
+.anima .visto .i::before,.anima .visto .quadro img{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,::before,::after{transition-duration:.01s!important}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+
+/* Tablet e janelas menores: o menu vira botão e as 4 colunas viram 2, no mesmo eixo das metades. */
+@media(max-width:1120px){
+#menu{display:block}
+nav{position:absolute;inset:100% 0 auto;display:grid;gap:0;padding:0 var(--margem) var(--e2);background:var(--preto);border-bottom:3px solid var(--verde);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .3s var(--curva),visibility .2s}
+nav.aberto{visibility:visible;opacity:1;transform:none}
+nav a{padding:var(--e2) 0;border-top:1px solid var(--linha)}
+nav a::after{display:none}nav [aria-current],nav a:hover{color:var(--verde)}
+.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Celular e tablet em pé: a foto vai para cima do texto e o WhatsApp fica fixo embaixo. */
 @media(max-width:860px){
-:root{--t3:28px}
-header .b,.st a,#inicio .b[data-zap]{display:none}
-.st .w{justify-content:center}
-header .w{height:64px}
-#inicio>img{position:static;display:block;width:100%;height:auto;aspect-ratio:16/10}
-#inicio .w{min-height:0;gap:var(--e2);padding-block:var(--e4) var(--e5)}
-#inicio p{max-width:46ch}#inicio .acoes{max-width:none}
-.fx ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-.duo,footer .w,#empresas dl{grid-template-columns:minmax(0,1fr)}
-#empresas .duo{gap:var(--e3)}#empresas .duo .acoes{justify-content:flex-start}
+:root{--topo:64px}
+header .b,#inicio .b[data-zap]{display:none}
+#inicio>.foto{position:static;width:100%;aspect-ratio:16/10;max-height:44svh}
+#inicio .w{min-height:0;gap:var(--e2);padding-block:var(--e4)}
+#inicio p,#inicio .acoes{max-width:none}#inicio p{width:auto}
+.duo{grid-template-columns:minmax(0,1fr)}
+#oficina .duo{gap:var(--e3)}#oficina .acoes{justify-content:flex-start}
 body{padding-bottom:76px}
-#bar{display:block;position:fixed;inset:auto 0 0;z-index:6;padding:12px 16px;background:var(--preto);border-top:1px solid var(--linha)}
+#bar{display:block;position:fixed;inset:auto 0 0;z-index:4;padding:12px var(--margem);background:var(--preto);border-top:1px solid var(--linha)}
 #bar .b{width:100%}
 }
-@media(min-width:601px) and (max-width:860px){#inicio>img{aspect-ratio:2}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:520px){
+.st a{display:none}
+.g4{grid-template-columns:minmax(0,1fr);gap:var(--e3)}
+.fx .g4{gap:var(--e2)}
+.s .acoes .b,.fx .b,#empresas .b,#inicio .acoes .b,#inicio .acoes{width:100%}
+}
+@media(max-width:359px){.logo{font-size:23px}.logo{gap:var(--e1)}.logo img{width:49px;height:40px}:root{--t1:50px}}
