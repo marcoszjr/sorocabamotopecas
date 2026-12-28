@@ -1,4 +1,4 @@
-// Sorocaba Moto Peças v13 · 2026-12-28
+// Sorocaba Moto Peças v14 · 2026-12-28
 {
 // Dados da loja: número do WhatsApp (55 + DDD) e horário de cada dia (1 = segunda, 6 = sábado; 7.5 = 7h30).
 // O endereço e os horários escritos na página ficam em index.html.
@@ -11,8 +11,6 @@ const OI='Oi, tudo bem? Achei vocês pelo site. ';
 const mensagem=()=>{
   const modelo=v('modelo'),ano=v('ano'),peca=v('peca').replace(/[.\s]+$/,'');
   const moto=modelo||ano?[modelo||'moto',ano].filter(Boolean).join(' '):'';
-  // Na página da oficina (form com data-para="oficina") a conversa é sobre levar a moto.
-  if($('f').dataset.para==='oficina')return OI+'Quero levar minha '+(moto||'moto')+' na oficina. '+(peca?'O que ela precisa: '+peca+'. ':'')+'Quando posso levar?';
   if(moto&&peca)return OI+'Tenho uma '+moto+' e preciso de '+peca+'. Podem me passar o valor?';
   if(moto)return OI+'Tenho uma '+moto+' e preciso de ajuda com ela. Podem me atender?';
   if(peca)return OI+'Preciso de '+peca+' para a minha moto. Podem me passar o valor?';
@@ -46,6 +44,14 @@ if('IntersectionObserver' in window){
   const olho=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('visto');olho.unobserve(x.target)}}),{rootMargin:'0px 0px -15% 0px'});
   document.querySelectorAll('.s').forEach(x=>olho.observe(x));
 }
+// O menu marca a seção que está na tela.
+const itens=[...nav.querySelectorAll('a')],partes=itens.map(a=>$(a.hash.slice(1)));
+const marcar=()=>{
+  const fim=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+  let i=partes.findLastIndex(x=>x.getBoundingClientRect().top<innerHeight*.4);if(fim)i=partes.length-1;
+  itens.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+};
+addEventListener('scroll',marcar,{passive:true});marcar();
 status();setInterval(status,60000);
 draw();
 }

@@ -4,6 +4,7 @@ Cada mudança publicada sobe a versão (`scripts/nova-versao.py`). Mais recente 
 
 | Versão | Data | Mudanças |
 |---|---|---|
+| v14 | 28/12/2026 | Site em página única, com a oficina como seção; efeito Velocidade |
 | v13 | 28/12/2026 | Página da oficina, foto inicial do modelo, grade única, menu no celular e efeitos |
 | v12 | 28/12/2026 | Empresas em destaque; sem moto reserva; manutenção no local só com contrato |
 | v11 | 28/12/2026 | Revisão geral: escala única de fontes, espaços e cores |

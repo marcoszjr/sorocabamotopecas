@@ -21,7 +21,7 @@ Variáveis opcionais: `CF_PAGES_PROJECT` (padrão `sorocabamotopecas`) e `CF_PAG
 
 - WhatsApp e horário usado no aviso de aberto ou fechado: início de `site/app.js`.
 - Textos, endereço, CNPJ, horários escritos e dados para o Google (JSON-LD): `site/index.html`.
-- Página da oficina: `site/oficina.html` (no ar, `/oficina`). O topo e o rodapé são repetidos nas duas páginas, então mude nas duas.
+- O site é uma página só; o menu e os botões deslizam até cada seção.
 
 ## Versão
 
