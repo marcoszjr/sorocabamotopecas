@@ -1,6 +1,6 @@
-/* Sorocaba Moto Peças v9 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v9") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v9") format("woff2");font-weight:100 900;font-display:swap}
+/* Sorocaba Moto Peças v10 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v10") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v10") format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--v:#8fd33e;--v2:#a8e35f;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -17,6 +17,7 @@ svg{flex:none}
 .claro :focus-visible,.fx :focus-visible{outline-color:var(--p)}
 .b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:8px;background:var(--v);color:var(--p);font:700 17px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer}
 .b:hover{background:var(--v2)}
+.b.o{background:none;color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}.b.o:hover{background:var(--c)}
 .b.k{background:var(--p);color:#fff}.b.k:hover{background:#333338}
 .st{background:var(--v);color:var(--p);font-size:15px;font-weight:600}
 .st .w{display:flex;justify-content:space-between;gap:4px 24px;padding-block:8px}
@@ -55,6 +56,7 @@ input::placeholder{color:#a0a0a8;opacity:1}
 #loja{background:#fff}
 #loja .w>img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:clamp(32px,5vw,56px)}
 footer .w img{display:block;width:147px;height:120px;margin-bottom:18px}
+#loja .b{margin:0 8px 12px 0;vertical-align:top}
 #loja address{font-style:normal;font-size:21px;margin:18px 0 26px}
 table{width:100%;border-collapse:collapse;font-size:19px}
 th,td{text-align:left;padding:16px 0;border-bottom:1px solid #cfcfca;font-weight:400}td{text-align:right;font-weight:700}
