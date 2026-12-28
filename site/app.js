@@ -1,9 +1,9 @@
-// Sorocaba Moto Peças v4 · 2026-12-28
+// Sorocaba Moto Peças v5 · 2026-12-28
 {
-// Dados da loja: número do WhatsApp (55 + DDD) e horário de cada dia (1 = segunda, 6 = sábado).
+// Dados da loja: número do WhatsApp (55 + DDD) e horário de cada dia (1 = segunda, 6 = sábado; 7.5 = 7h30).
 // O endereço e os horários escritos na página ficam em index.html.
 const ZAP='5515974065401';
-const HORAS={1:[8,18],2:[8,18],3:[8,18],4:[8,18],5:[8,18],6:[8,13]};
+const HORAS={1:[8,18],2:[8,18],3:[8,18],4:[8,18],5:[8,18],6:[7.5,12]};
 const $=i=>document.getElementById(i),v=i=>$(i).value.trim();
 const link=t=>'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
 // A mensagem só cita o que foi preenchido, então nunca sai com campo vazio.
@@ -26,7 +26,8 @@ $('f').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='IN
 const status=()=>{
   const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
   const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),h=+p.hour+p.minute/60,x=HORAS[d];
-  $('status').textContent=x&&h>=x[0]&&h<x[1]?'Horário de atendimento: hoje até as '+x[1]+'h':x&&h<x[0]?'Abrimos hoje às '+x[0]+'h':HORAS[(d+1)%7]?'Fechado agora. Abrimos amanhã às 8h':'Fechado agora. Abrimos segunda às 8h';
+  const hora=n=>Math.floor(n)+'h'+(n%1?'30':''),prox=HORAS[(d+1)%7];
+  $('status').textContent=x&&h>=x[0]&&h<x[1]?'Horário de atendimento: hoje até as '+hora(x[1]):x&&h<x[0]?'Abrimos hoje às '+hora(x[0]):prox?'Fechado agora. Abrimos amanhã às '+hora(prox[0]):'Fechado agora. Abrimos segunda às '+hora(HORAS[1][0]);
 };
 status();setInterval(status,60000);
 draw();
