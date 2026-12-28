@@ -33,5 +33,5 @@ Atualiza os arquivos de `site/`, o `VERSION` e o `CHANGELOG.md`. Rode também ao
 ## Marca e fotos
 
 - `marca/` guarda o logo original (PDF CMYK) e a versão em SVG. O site usa `site/assets/logo.png`, gerado a partir dele, porque o SVG tem textura e pesa mais.
-- O verde do site é o verde do logo: `#badd16`.
+- O verde do site é `#8fd33e`, o do modelo aprovado. Não trocar pelo verde do PDF do logo.
 - `fachada.jpg` está em baixa resolução. Trocar quando houver uma foto maior.

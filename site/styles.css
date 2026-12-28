@@ -1,7 +1,7 @@
-/* Sorocaba Moto Peças v8 · 2026-12-28 */
-@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v8") format("woff2");font-display:swap}
-@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v8") format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:light;--v:#badd16;--v2:#cdee3a;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
+/* Sorocaba Moto Peças v9 · 2026-12-28 */
+@font-face{font-family:"Bebas Neue";src:url("assets/fonts/bebas-neue.woff2?v=v9") format("woff2");font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter.woff2?v=v9") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--v:#8fd33e;--v2:#a8e35f;--vt:#356a10;--p:#0e0e10;--p2:#18181a;--c:#f3f3f1;--l:#3b3b40;--t:#c6c6cb}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--p);color:#fff;font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
